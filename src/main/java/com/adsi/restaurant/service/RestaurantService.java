@@ -7,4 +7,6 @@ import java.util.List;
 public interface RestaurantService {
 
     List<RestaurantDto> findAll();
+
+    RestaurantDto findById(Integer id);
 }
