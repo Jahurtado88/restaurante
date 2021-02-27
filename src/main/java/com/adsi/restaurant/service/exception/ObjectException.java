@@ -5,7 +5,7 @@ import lombok.Getter;
 @Getter
 public class ObjectException extends RuntimeException{
 
-    private static final Long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
     private final transient ObjectError objectError;
 
     public ObjectException(String message, ObjectError objectError){

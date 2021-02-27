@@ -23,7 +23,7 @@ public class TurnServiceImp implements TurnService {
 
     @Override
     public TurnDto create(TurnDto turnDto) {
-        if (turnDto.getName()== ""){
+        if (turnDto.getName().equals("")) {
             throw new ObjectException("El nombre no debe estar vacio",
                     new ObjectError(HttpStatus.BAD_REQUEST, "El campo nombre esta vacio"));
         }
@@ -32,6 +32,6 @@ public class TurnServiceImp implements TurnService {
 
     @Override
     public Page<TurnDto> findAll(Pageable pageable) {
-        return null;
+        return repository.findAll(pageable).map(turn -> modelMapper.map(turn, TurnDto.class));
     }
 }
