@@ -13,6 +13,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class TurnServiceImp implements TurnService {
 
@@ -33,5 +35,16 @@ public class TurnServiceImp implements TurnService {
     @Override
     public Page<TurnDto> findAll(Pageable pageable) {
         return repository.findAll(pageable).map(turn -> modelMapper.map(turn, TurnDto.class));
+    }
+
+    @Override
+    public TurnDto findById(Integer id) {
+        Optional<Turn> optionalTurn = repository.findById(id);
+        if (!optionalTurn.isPresent()){
+            throw new ObjectException("El turno no fue encontrado",
+                    new ObjectError(HttpStatus.NOT_FOUND,
+                            "el turno con id:"+ id + " no fue encontrado"));
+        }
+        return modelMapper.map(optionalTurn.get(),TurnDto.class);
     }
 }

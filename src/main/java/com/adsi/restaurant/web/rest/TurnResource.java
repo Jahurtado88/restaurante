@@ -38,4 +38,9 @@ public class TurnResource {
         return new ResponseEntity<>(service.findAll(pageable), HttpStatus.OK);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<TurnDto> findById(@PathVariable Integer id){
+        return new ResponseEntity<>(service.findById(id), HttpStatus.OK);
+    }
+
 }
