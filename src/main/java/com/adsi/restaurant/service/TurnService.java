@@ -8,4 +8,5 @@ public interface TurnService {
     TurnDto create(TurnDto turnDto);
     Page<TurnDto> findAll(Pageable pageable);
     TurnDto findById(Integer id);
+    void delete(Integer id);
 }

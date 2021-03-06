@@ -43,4 +43,10 @@ public class TurnResource {
         return new ResponseEntity<>(service.findById(id), HttpStatus.OK);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> delete(@PathVariable Integer id){
+        service.delete(id);
+        return new ResponseEntity<>("El Turno fue borrado exitosamente", HttpStatus.OK);
+    }
+
 }

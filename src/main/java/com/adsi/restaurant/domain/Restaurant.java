@@ -19,6 +19,7 @@ public class Restaurant {
     private String name;
     private String description;
     private String address;
+    private String typeImage;
 
     @Lob
     private byte[] image;
