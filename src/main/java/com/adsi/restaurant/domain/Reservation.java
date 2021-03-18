@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
@@ -22,8 +23,9 @@ public class Reservation {
     private Long latitude;
     private Long longitude;
     private int person;
-    private Date date;
+    private LocalDate date;
     private String turn;
+    private Boolean state;
 
     @ManyToOne
     private Restaurant restaurant;
