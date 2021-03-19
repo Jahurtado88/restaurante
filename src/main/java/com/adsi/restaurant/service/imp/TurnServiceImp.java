@@ -4,23 +4,32 @@ import com.adsi.restaurant.domain.Turn;
 import com.adsi.restaurant.repository.TurnRepository;
 import com.adsi.restaurant.service.TurnService;
 import com.adsi.restaurant.service.dto.TurnDto;
+import com.adsi.restaurant.service.dto.TurnReportDTO;
 import com.adsi.restaurant.service.exception.ObjectError;
 import com.adsi.restaurant.service.exception.ObjectException;
+import com.adsi.restaurant.service.transformer.TurnTransformer;
 import net.sf.jasperreports.engine.JasperPrint;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class TurnServiceImp implements TurnService {
 
     @Autowired
     TurnRepository repository;
+
+    @Autowired
+    ReportService reportService;
 
     public static final ModelMapper modelMapper = new ModelMapper();
 
@@ -41,27 +50,38 @@ public class TurnServiceImp implements TurnService {
     @Override
     public TurnDto findById(Integer id) {
         Optional<Turn> optionalTurn = repository.findById(id);
-        if (!optionalTurn.isPresent()){
+        if (!optionalTurn.isPresent()) {
             throw new ObjectException("El turno no fue encontrado",
                     new ObjectError(HttpStatus.NOT_FOUND,
-                            "el turno con id:"+ id + " no fue encontrado"));
+                            "el turno con id:" + id + " no fue encontrado"));
         }
-        return modelMapper.map(optionalTurn.get(),TurnDto.class);
+        return modelMapper.map(optionalTurn.get(), TurnDto.class);
     }
 
     @Override
     public void delete(Integer id) {
         Optional<Turn> optionalTurn = repository.findById(id);
-        if (!optionalTurn.isPresent()){
+        if (!optionalTurn.isPresent()) {
             throw new ObjectException("El turno no fue encontrado",
                     new ObjectError(HttpStatus.NOT_FOUND,
-                            "el turno con id:"+ id + " no fue encontrado"));
+                            "el turno con id:" + id + " no fue encontrado"));
         }
         repository.deleteById(id);
     }
 
     @Override
-    public JasperPrint reportPDF() {
-        return null;
+    public JasperPrint reportPDF() throws IOException {
+        JasperPrint jasperPrint = null;
+        final Map<String, Object> parameters = new HashMap<>();
+        parameters.put("currentDate", LocalDate.now().toString());
+        String jrxmlPath = new ClassPathResource("reports/reportTurns.jrxml").getFile().getPath();
+        List<Turn> turnList = repository.findAll();
+        List<TurnReportDTO> turnReportDTOList = turnList.stream().map(TurnTransformer::getTurnReportDtoByTurn).collect(Collectors.toList());
+        try {
+            jasperPrint = reportService.getJasperPrintReport(new ArrayList<>(turnReportDTOList), parameters, jrxmlPath);
+        } catch (Exception e){
+            System.out.println("Hubo un error al descargar el reporte");
+        }
+        return jasperPrint;
     }
 }

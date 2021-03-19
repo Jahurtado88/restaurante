@@ -53,7 +53,7 @@ public class TurnResource {
         return new ResponseEntity<>("El Turno fue borrado exitosamente", HttpStatus.OK);
     }
 
-    @GetMapping("/report")
+    @GetMapping("/report/pdf")
     public void reportPDF(HttpServletResponse response) throws Exception {
         response.setContentType("application/x-download");
         response.setHeader("Content-Disposition", String.format("attachment; filename=\"report.pdf\""));
