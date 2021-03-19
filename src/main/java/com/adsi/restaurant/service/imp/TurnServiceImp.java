@@ -47,4 +47,15 @@ public class TurnServiceImp implements TurnService {
         }
         return modelMapper.map(optionalTurn.get(),TurnDto.class);
     }
+
+    @Override
+    public void delete(Integer id) {
+        Optional<Turn> optionalTurn = repository.findById(id);
+        if (!optionalTurn.isPresent()){
+            throw new ObjectException("El turno no fue encontrado",
+                    new ObjectError(HttpStatus.NOT_FOUND,
+                            "el turno con id:"+ id + " no fue encontrado"));
+        }
+        repository.deleteById(id);
+    }
 }
