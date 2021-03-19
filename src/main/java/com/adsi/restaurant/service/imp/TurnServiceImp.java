@@ -6,6 +6,7 @@ import com.adsi.restaurant.service.TurnService;
 import com.adsi.restaurant.service.dto.TurnDto;
 import com.adsi.restaurant.service.exception.ObjectError;
 import com.adsi.restaurant.service.exception.ObjectException;
+import net.sf.jasperreports.engine.JasperPrint;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -57,5 +58,10 @@ public class TurnServiceImp implements TurnService {
                             "el turno con id:"+ id + " no fue encontrado"));
         }
         repository.deleteById(id);
+    }
+
+    @Override
+    public JasperPrint reportPDF() {
+        return null;
     }
 }
