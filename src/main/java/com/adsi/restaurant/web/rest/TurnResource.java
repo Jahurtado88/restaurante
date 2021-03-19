@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
+
 @RestController
 @RequestMapping("/api/turn")
 public class TurnResource {
@@ -34,19 +36,27 @@ public class TurnResource {
     }
 
     @GetMapping("/")
-    public ResponseEntity<Page<TurnDto>> findAll(@PageableDefault(page=0, size = 10) Pageable pageable){
+    public ResponseEntity<Page<TurnDto>> findAll(@PageableDefault(page = 0, size = 10) Pageable pageable) {
         return new ResponseEntity<>(service.findAll(pageable), HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TurnDto> findById(@PathVariable Integer id){
+    public ResponseEntity<TurnDto> findById(@PathVariable Integer id) {
         return new ResponseEntity<>(service.findById(id), HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> delete(@PathVariable Integer id){
+    public ResponseEntity<String> delete(@PathVariable Integer id) {
         service.delete(id);
         return new ResponseEntity<>("El Turno fue borrado exitosamente", HttpStatus.OK);
+    }
+
+    @GetMapping("/report")
+    public void reportPDF(HttpServletResponse response) {
+        response.setContentType("application/x-download");
+        response.setHeader("Content-Disposition", String.format("attachment; filename=\"report.pdf\""));
+
+
     }
 
 }
