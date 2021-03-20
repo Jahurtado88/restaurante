@@ -1,5 +1,6 @@
 package com.adsi.restaurant.web.rest;
 
+import com.adsi.restaurant.domain.enumeration.ReportType;
 import com.adsi.restaurant.service.TurnService;
 import com.adsi.restaurant.service.dto.TurnDto;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/turn")
@@ -51,11 +53,11 @@ public class TurnResource {
         return new ResponseEntity<>("El Turno fue borrado exitosamente", HttpStatus.OK);
     }
 
-    @GetMapping("/report")
-    public void reportPDF(HttpServletResponse response) {
+    @GetMapping("/report/pdf")
+    public void reportPDF(HttpServletResponse response) throws Exception {
         response.setContentType("application/x-download");
         response.setHeader("Content-Disposition", String.format("attachment; filename=\"report.pdf\""));
-
+        ReportType.PDF.generateJRXlsAbstractExporter(service.reportPDF(), response.getOutputStream());
 
     }
 
