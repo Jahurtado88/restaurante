@@ -84,4 +84,20 @@ public class TurnServiceImp implements TurnService {
         }
         return jasperPrint;
     }
+
+    @Override
+    public JasperPrint reportXlsx() throws IOException {
+        JasperPrint jasperPrint = null;
+        final Map<String, Object> parameters = new HashMap<>();
+        parameters.put("currentDate", LocalDate.now().toString());
+        String jrxmlPath = new ClassPathResource("reports/reportXlsxTurns.jrxml").getFile().getPath();
+        List<Turn> turnList = repository.findAll();
+        List<TurnReportDTO> turnReportDTOList = turnList.stream().map(TurnTransformer::getTurnReportDtoByTurn).collect(Collectors.toList());
+        try {
+            jasperPrint = reportService.getJasperPrintReport(new ArrayList<>(turnReportDTOList), parameters, jrxmlPath);
+        } catch (Exception e){
+            System.out.println("Hubo un error al descargar el reporte");
+        }
+        return jasperPrint;
+    }
 }
