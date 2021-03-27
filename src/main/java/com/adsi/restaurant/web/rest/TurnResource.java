@@ -61,4 +61,12 @@ public class TurnResource {
 
     }
 
+    @GetMapping("/report/xlsx")
+    public void reportXlsx(HttpServletResponse response) throws Exception {
+        response.setContentType("application/x-download");
+        response.setHeader("Content-Disposition", String.format("attachment; filename=\"report.xlsx\""));
+        ReportType.EXCEL.generateJRXlsAbstractExporter(service.reportXlsx(), response.getOutputStream());
+
+    }
+
 }

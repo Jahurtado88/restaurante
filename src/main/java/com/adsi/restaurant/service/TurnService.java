@@ -13,4 +13,5 @@ public interface TurnService {
     TurnDto findById(Integer id);
     void delete(Integer id);
     JasperPrint reportPDF() throws IOException;
+    JasperPrint reportXlsx() throws IOException;
 }
