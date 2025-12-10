@@ -76,21 +76,21 @@
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e549ccf3-9f8d-4882-a1f3-58ede42bbc16"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{idSupport}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="140" y="-2" width="170" height="22" uuid="4ba07543-558b-46b7-a951-f7f2052bae72">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dceda260-17e0-4144-98d3-9378b1daa1b1"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{suggestions}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="310" y="-2" width="200" height="22" uuid="3d3f99ec-dabe-4879-8fc0-611a2666d1c0">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3121cfe8-4f47-42bc-9998-c74ed5002e33"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<textFieldExpression><![CDATA[$F{nameRestaurant}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{dateCreation}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
